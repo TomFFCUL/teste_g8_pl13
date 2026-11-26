@@ -33,4 +33,18 @@ class SimulacaoTest {
         assertTrue(bola.getY() >= Simulacao.RAIO, "y abaixo do limite: " + bola.getY());
         assertTrue(bola.getY() <= Simulacao.ALTURA - Simulacao.RAIO, "y acima do limite: " + bola.getY());
     }
+
+    @Test
+    void moveSe(){
+        Simulacao simulacao = novaSimulacao();
+        Bola bola = simulacao.getBola();
+
+        double posInicialX = bola.getX();
+        double posInicialY = bola.getY();
+
+        simulacao.passo(0.05);
+
+        assertTrue(bola.getX() != posInicialX, "a bola não se move em x");
+        assertTrue(bola.getY() != posInicialY, "a bola não se move em y");
+    }
 }
